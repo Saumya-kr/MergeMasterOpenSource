@@ -2,3 +2,11 @@
 /.gradle/
 /app/build/
 /build/
+local.properties
+.idea/
+*.jks
+*.keystore
+.env
+/build/
+/app/build/
+.gradle/
