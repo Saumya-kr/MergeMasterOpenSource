@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_main">#FFF9F0</color>
+    <color name="brown_dark">#4A3525</color>
+    <color name="brown_light">#776E65</color>
+    <color name="board_bg">#E4D8CD</color>
+    <color name="tile_empty">#D6C5B3</color>
+</resources>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_tile_deco"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🎨 FILTER"
+        android:textColor="@color/brown_dark"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Choose Your Game Theme"
+        android:textColor="@color/brown_light"
+        android:textSize="14sp"
+        android:layout_marginBottom="20dp"/>
+
+    <!-- Classic -->
+    <LinearLayout android:id="@+id/btn_theme_classic"
+        android:layout_width="match_parent" android:layout_height="72dp"
+        android:orientation="horizontal" android:background="@drawable/bg_tile_deco"
+        android:paddingHorizontal="16dp" android:gravity="center_vertical"
+        android:layout_marginBottom="10dp">
+        <RadioButton android:id="@+id/radio_classic"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:clickable="false" android:buttonTint="@color/brown_dark"
+            android:layout_marginEnd="14dp"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="🏡  Classic"
+            android:textSize="20sp" android:textStyle="bold" android:textColor="@color/brown_dark"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Clean &amp; Minimal" android:textSize="12sp" android:textColor="@color/brown_light"/>
+    </LinearLayout>
+
+    <!-- Retro -->
+    <LinearLayout android:id="@+id/btn_theme_retro"
+        android:layout_width="match_parent" android:layout_height="72dp"
+        android:orientation="horizontal" android:background="@drawable/bg_tile_deco"
+        android:paddingHorizontal="16dp" android:gravity="center_vertical"
+        android:layout_marginBottom="10dp">
+        <RadioButton android:id="@+id/radio_retro"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:clickable="false" android:buttonTint="@color/brown_dark"
+            android:layout_marginEnd="14dp"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="🎮  Retro"
+            android:textSize="20sp" android:textStyle="bold" android:textColor="@color/brown_dark"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Pixel Style" android:textSize="12sp" android:textColor="@color/brown_light"/>
+    </LinearLayout>
+
+    <!-- Anime -->
+    <LinearLayout android:id="@+id/btn_theme_anime"
+        android:layout_width="match_parent" android:layout_height="72dp"
+        android:orientation="horizontal" android:background="@drawable/bg_tile_deco"
+        android:paddingHorizontal="16dp" android:gravity="center_vertical"
+        android:layout_marginBottom="10dp">
+        <RadioButton android:id="@+id/radio_anime"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:clickable="false" android:buttonTint="@color/brown_dark"
+            android:layout_marginEnd="14dp"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="🌸  Anime"
+            android:textSize="20sp" android:textStyle="bold" android:textColor="@color/brown_dark"/>
+        <TextView android:id="@+id/tv_anime_badge"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Pastel &amp; Soft" android:textSize="12sp" android:textColor="@color/brown_light"/>
+    </LinearLayout>
+
+    <!-- Sketch -->
+    <LinearLayout android:id="@+id/btn_theme_sketch"
+        android:layout_width="match_parent" android:layout_height="72dp"
+        android:orientation="horizontal" android:background="@drawable/bg_tile_deco"
+        android:paddingHorizontal="16dp" android:gravity="center_vertical"
+        android:layout_marginBottom="20dp">
+        <RadioButton android:id="@+id/radio_sketch"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:clickable="false" android:buttonTint="@color/brown_dark"
+            android:layout_marginEnd="14dp"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="✏️  Sketch"
+            android:textSize="20sp" android:textStyle="bold" android:textColor="@color/brown_dark"/>
+        <TextView android:id="@+id/tv_sketch_badge"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="White &amp; Pencil" android:textSize="12sp" android:textColor="@color/brown_light"/>
+    </LinearLayout>
+
+    <Button android:id="@+id/btn_apply"
+        android:layout_width="match_parent" android:layout_height="60dp"
+        android:backgroundTint="@color/brown_dark"
+        android:text="✅  APPLY" android:textColor="#FFFFFF"
+        android:textSize="18sp" android:textStyle="bold"
+        android:insetTop="0dp" android:insetBottom="0dp"
+        android:stateListAnimator="@null"/>
+
+</LinearLayout>

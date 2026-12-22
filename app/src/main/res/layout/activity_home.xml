@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_main">
+
+    <!-- Main scrollable content -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/bg_main">
+
+    <!-- Help, Settings, Filter icons -->
+    <LinearLayout android:id="@+id/top_icons"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true" android:layout_marginTop="24dp"
+        android:layout_marginEnd="24dp"
+        android:clipChildren="false" android:clipToPadding="false">
+
+        <ImageButton android:id="@+id/btn_help"
+            android:layout_width="48dp" android:layout_height="48dp"
+            android:src="@drawable/ic_help"
+            android:background="@drawable/bg_btn_brown" android:padding="12dp"
+            android:contentDescription="Help" android:layout_marginEnd="8dp"/>
+
+        <ImageButton android:id="@+id/btn_settings_icon"
+            android:layout_width="48dp" android:layout_height="48dp"
+            android:src="@drawable/ic_settings"
+            android:background="@drawable/bg_btn_brown" android:padding="12dp"
+            android:contentDescription="Settings" android:layout_marginEnd="8dp"/>
+
+        <!-- Filter button with small ▾ arrow hint -->
+        <RelativeLayout
+            android:id="@+id/btn_filter_icon"
+            android:layout_width="56dp"
+            android:layout_height="48dp"
+            android:clipChildren="false">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/ic_funnel"
+                android:background="@drawable/bg_btn_brown"
+                android:padding="12dp"
+                android:layout_alignParentStart="true"
+                android:contentDescription="Filter"/>
+
+            <!-- Small down-arrow badge -->
+            <TextView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:text="▾"
+                android:textSize="9sp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:background="@color/brown_dark"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentBottom="true"
+                android:elevation="2dp"/>
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:layout_below="@id/top_icons"
+        android:layout_marginTop="8dp">
+
+
+
+        <com.mergemaster.game.GameBoardView
+            android:id="@+id/preview_board"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="32dp"
+            android:layout_marginTop="8dp"/>
+
+        <!-- Grid size selector -->
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginTop="16dp">
+
+            <ImageButton android:id="@+id/btn_grid_left"
+                android:layout_width="40dp" android:layout_height="40dp"
+                android:src="@android:drawable/ic_media_previous"
+                android:background="@drawable/bg_btn_brown" android:tint="#FFFFFF"
+                android:contentDescription="Previous"/>
+
+            <TextView android:id="@+id/tv_grid_label"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Classic - 4x4" android:textSize="20sp"
+                android:textStyle="bold" android:textColor="@color/brown_dark"
+                android:layout_marginHorizontal="24dp"/>
+
+            <ImageButton android:id="@+id/btn_grid_right"
+                android:layout_width="40dp" android:layout_height="40dp"
+                android:src="@android:drawable/ic_media_next"
+                android:background="@drawable/bg_btn_brown" android:tint="#FFFFFF"
+                android:contentDescription="Next"/>
+        </LinearLayout>
+
+        <!-- PLAY button -->
+        <Button android:id="@+id/btn_play"
+            android:layout_width="320dp" android:layout_height="64dp"
+            android:layout_marginTop="24dp"
+            android:text="PLAY" android:textSize="24sp" android:textStyle="bold"
+            android:textColor="#FFFFFF" android:background="@drawable/bg_btn_brown"
+            android:stateListAnimator="@null" android:elevation="4dp"/>
+
+        <!-- Continue + New Game -->
+        <LinearLayout android:id="@+id/continue_group"
+            android:layout_width="320dp" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone"
+            android:layout_marginTop="24dp">
+            <Button android:id="@+id/btn_continue"
+                android:layout_width="match_parent" android:layout_height="64dp"
+                android:text="CONTINUE" android:textSize="22sp" android:textStyle="bold"
+                android:textColor="#FFFFFF" android:background="@drawable/bg_btn_brown"
+                android:stateListAnimator="@null" android:elevation="4dp"/>
+            <Button android:id="@+id/btn_new_game"
+                android:layout_width="match_parent" android:layout_height="64dp"
+                android:layout_marginTop="12dp"
+                android:text="NEW GAME" android:textSize="22sp" android:textStyle="bold"
+                android:textColor="#FFFFFF" android:background="@drawable/bg_btn_brown"
+                android:stateListAnimator="@null" android:elevation="4dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+    </RelativeLayout>
+    <!-- end main content -->
+
+</LinearLayout>

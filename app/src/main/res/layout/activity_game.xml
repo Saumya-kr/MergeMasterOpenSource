@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_main">
+
+    <!-- Main game area -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/bg_main">
+
+        <!-- TOP: Back + Retry + Settings | Score + Best -->
+        <RelativeLayout android:id="@+id/top_bar"
+            android:layout_width="match_parent" android:layout_height="64dp"
+            android:layout_alignParentTop="true"
+            android:layout_marginTop="16dp"
+            android:paddingHorizontal="16dp">
+
+            <!-- Left cluster: Back · Retry · Settings · Filter -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:gravity="center_vertical"
+                android:clipChildren="false"
+                android:clipToPadding="false">
+
+                <ImageButton android:id="@+id/btn_back"
+                    android:layout_width="44dp" android:layout_height="44dp"
+                    android:src="@android:drawable/ic_media_previous"
+                    android:background="@drawable/bg_btn_brown" android:padding="10dp"
+                    android:tint="#FFFFFF"
+                    android:contentDescription="Back"
+                    android:layout_marginEnd="8dp"/>
+
+                <ImageButton android:id="@+id/btn_retry"
+                    android:layout_width="44dp" android:layout_height="44dp"
+                    android:src="@android:drawable/ic_menu_rotate"
+                    android:background="@drawable/bg_btn_brown" android:padding="10dp"
+                    android:tint="#FFFFFF"
+                    android:contentDescription="Retry"
+                    android:layout_marginEnd="8dp"/>
+
+                <ImageButton android:id="@+id/btn_game_settings"
+                    android:layout_width="44dp" android:layout_height="44dp"
+                    android:src="@drawable/ic_settings"
+                    android:background="@drawable/bg_btn_brown" android:padding="10dp"
+                    android:contentDescription="Settings"
+                    android:layout_marginEnd="8dp"/>
+
+                <RelativeLayout
+                    android:id="@+id/btn_game_filter"
+                    android:layout_width="52dp"
+                    android:layout_height="44dp"
+                    android:clipChildren="false">
+
+                    <ImageView
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:src="@drawable/ic_funnel"
+                        android:background="@drawable/bg_btn_brown"
+                        android:padding="10dp"
+                        android:layout_alignParentStart="true"
+                        android:contentDescription="Filter"/>
+
+                    <TextView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:text="▾"
+                        android:textSize="9sp"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:background="@color/brown_dark"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true"
+                        android:elevation="2dp"/>
+                </RelativeLayout>
+
+            </LinearLayout>
+
+            <!-- Right: Score + Best -->
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true">
+
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:gravity="center"
+                    android:layout_marginEnd="24dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="SCORE" android:textSize="12sp" android:textStyle="bold"
+                        android:textColor="@color/brown_dark"/>
+                    <TextView android:id="@+id/tv_score" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="0"
+                        android:textSize="22sp" android:textStyle="bold" android:textColor="@color/brown_dark"/>
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:gravity="center">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="BEST" android:textSize="12sp" android:textStyle="bold"
+                        android:textColor="@color/brown_dark"/>
+                    <TextView android:id="@+id/tv_best" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="0"
+                        android:textSize="22sp" android:textStyle="bold" android:textColor="@color/brown_dark"/>
+                </LinearLayout>
+            </LinearLayout>
+        </RelativeLayout>
+
+        <!-- GAME BOARD -->
+        <com.mergemaster.game.GameBoardView
+            android:id="@+id/game_board"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
+            android:layout_centerInParent="true"/>
+
+        <!-- POWER-UPS -->
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="64dp"
+            android:orientation="horizontal" android:gravity="center"
+            android:layout_below="@id/game_board"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="24dp"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <!-- UNDO -->
+            <RelativeLayout android:id="@+id/btn_undo" android:layout_width="140dp"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_btn_brown"
+                android:layout_marginEnd="12dp"
+                android:clipChildren="false">
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_centerInParent="true">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="↺" android:textSize="24sp" android:textColor="#FFFFFF"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="UNDO" android:textSize="16sp" android:textStyle="bold"
+                        android:textColor="#FFFFFF" android:layout_gravity="center_vertical"/>
+                </LinearLayout>
+                <TextView android:id="@+id/tv_undo_cnt" android:layout_width="24dp"
+                    android:layout_height="24dp" android:gravity="center" android:text="1"
+                    android:textSize="12sp" android:textStyle="bold" android:textColor="@color/brown_dark"
+                    android:background="@drawable/bg_icon_circle" android:backgroundTint="@color/bg_main"
+                    android:layout_alignParentEnd="true" android:layout_alignParentTop="true"
+                    android:layout_marginEnd="-8dp" android:layout_marginTop="-8dp"/>
+            </RelativeLayout>
+
+            <!-- SHUFFLE -->
+            <RelativeLayout android:id="@+id/btn_shuffle" android:layout_width="140dp"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_btn_brown"
+                android:layout_marginStart="12dp"
+                android:clipChildren="false">
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_centerInParent="true">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="🔀" android:textSize="24sp" android:textColor="#FFFFFF"
+                        android:layout_marginEnd="8dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="SHUFFLE" android:textSize="16sp" android:textStyle="bold"
+                        android:textColor="#FFFFFF" android:layout_gravity="center_vertical"/>
+                </LinearLayout>
+                <TextView android:id="@+id/tv_shuffle_cnt" android:layout_width="24dp"
+                    android:layout_height="24dp" android:gravity="center" android:text="1"
+                    android:textSize="12sp" android:textStyle="bold" android:textColor="@color/brown_dark"
+                    android:background="@drawable/bg_icon_circle" android:backgroundTint="@color/bg_main"
+                    android:layout_alignParentEnd="true" android:layout_alignParentTop="true"
+                    android:layout_marginEnd="-8dp" android:layout_marginTop="-8dp"/>
+            </RelativeLayout>
+        </LinearLayout>
+    </RelativeLayout>
+
+</LinearLayout>
